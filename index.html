@@ -1,14 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masked Input</title>
-  <script src="./script.js" defer></script>
-</head>
-<body>
-  <h1>Masked Input</h1>
-  <input type="text" id="inputEl" autofocus />
-  <p id="display"></p>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masked Input</title>
+    <script src="./masking.js"></script>
+  </head>
+  <body>
+    <h1>Masked Input</h1>
+    <input type="text" id="inputEl" autofocus />
+    <p id="display"></p>
+
+    <script>
+      // const args = [/[a-zA-Z\.\-0-9]{3}([a-zA-Z\.\-0-9]+)@[a-zA-Z\.\-0-9]+/];
+      const args = [
+        [
+          {
+            mask: null,
+            length: 6,
+            selector: /[a-zA-Z\.\-0-9]/,
+          },
+          {
+            mask: "*",
+            length: null,
+            selector: /[a-zA-Z\.\-0-9]/,
+          },
+          {
+            mask: null,
+            length: 1,
+            selector: /@/,
+          },
+          {
+            mask: null,
+            length: null,
+            selector: /[a-zA-Z\.\-0-9]/,
+          },
+        ],
+      ];
+
+      const x = MaskedString.create("", ...args);
+      x.bindInput(document.getElementById("inputEl"));
+
+      document
+        .getElementById("inputEl")
+        .addEventListener("input", (e) => console.log(x.toString(), e));
+
+      // const a = MaskedString.create("hellowo", ...args);
+      // const b = MaskedString.create("helloworld@", ...args);
+      // const c = MaskedString.create("helloworld@example.com", ...args);
+      // console.log(`${a}`);
+      // console.log(`${b}`);
+      // console.log(`${c}`);
+      // console.log(c.value);
+    </script>
+  </body>
 </html>
